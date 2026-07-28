@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscar Vuelos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7ff, #e8eefc);
+            margin: 0;
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #1f2937;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-card {
+            width: min(900px, 100%);
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+            border: 1px solid #dbeafe;
+        }
+
+        .search-header {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            padding: 24px 30px;
+        }
+
+        .search-header h1 {
+            margin: 0 0 8px;
+            font-size: 28px;
+        }
+
+        .search-header p {
+            margin: 0;
+            opacity: 0.95;
+        }
+
+        form {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 6px;
+            color: #334155;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 15px;
+            box-sizing: border-box;
+            background: #f8fafc;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+            background: #fff;
+        }
+
+        button {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 14px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.2);
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 24px rgba(245, 158, 11, 0.28);
+        }
+
+        @media (max-width: 700px) {
+            form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="search-card">
+        <div class="search-header">
+            <h1>Buscar vuelos</h1>
+            <p>Encuentra la mejor opción para tu próximo viaje.</p>
+        </div>
+
+        <form class="search-form" action="/api/vuelos" method="POST">
+            <div class="field-group">
+                <label for="origen">Origen</label>
+                <input type="text" id="origen" name="origen" placeholder="Ciudad de origen" required>
+            </div>
+
+            <div class="field-group">
+                <label for="destino">Destino</label>
+                <input type="text" id="destino" name="destino" placeholder="Ciudad de destino" required>
+            </div>
+
+            <div class="field-group">
+                <label for="fecha_salida">Fecha de salida</label>
+                <input type="date" id="fecha_salida" name="fecha_salida" required>
+            </div>
+
+            <div class="field-group">
+                <label for="fecha_regreso">Fecha de regreso</label>
+                <input type="date" id="fecha_regreso" name="fecha_regreso">
+            </div>
+
+            <div class="field-group">
+                <label for="pasajeros">Pasajeros</label>
+                <select id="pasajeros" name="pasajeros">
+                    <option value="1">1 pasajero</option>
+                    <option value="2">2 pasajeros</option>
+                    <option value="3">3 pasajeros</option>
+                    <option value="4">4 pasajeros</option>
+                </select>
+            </div>
+
+            <div class="field-group">
+                <label for="clase">Clase</label>
+                <select id="clase" name="clase">
+                    <option value="economica">Económica</option>
+                    <option value="ejecutiva">Ejecutiva</option>
+                    <option value="primera">Primera clase</option>
+                </select>
+            </div>
+
+            <div class="full-width">
+                <button type="submit">Buscar vuelos disponibles</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
